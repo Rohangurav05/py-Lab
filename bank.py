@@ -19,10 +19,16 @@ class Bank:
         except ValueError as e:
             print("Error",e)
 
-    
+    def withdraw(self):
+        wdr=int(input("Enter the amount to withdraw: "))
+        if wdr<1 or wdr > self.__total_balance:
+            raise ValueError("Invalid Amount")
+
+        self.__total_balance = self.__total_balance-wdr
+        print("The total balance is :",self.__total_balance)
 
 b1=Bank("Rohan",1001)
 
 b1.greet()
 b1.deposite()
-
+b1.withdraw()
