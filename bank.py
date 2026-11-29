@@ -7,6 +7,31 @@ class Bank:
     def greet(self):
         print("Welcome ",self.name)
 
+    def pin(self):
+        new_pin=int(input("Enter the new pin :"))
+
+        pin=int(input("Enter you the Pin: "))
+        if pin==new_pin:
+            
+            while True:
+                choice=int(input("Enter your choice : "))
+                if choice==1:
+                    b1.deposite()
+                elif choice==2:
+                    b1.withdraw()
+                elif choice==3:
+                    print("Thank You")
+                    return
+                else:
+                    print("enter 1 for deposite")
+                    print("enter 2 for withdraw")
+                    print("enter 3 for Exit")
+
+        else:
+            print("You enter wrong pin")        
+            
+            
+
     def deposite(self):
         depo=int(input("Enter The amount for deposite : "))
         try:
@@ -30,5 +55,6 @@ class Bank:
 b1=Bank("Rohan",1001)
 
 b1.greet()
-b1.deposite()
-b1.withdraw()
+b1.pin()
+# b1.deposite()
+# b1.withdraw()
